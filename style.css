@@ -1,0 +1,358 @@
+:root {
+  color-scheme: only light;
+}
+
+/* Les tailles comprennent les bordures et les marges intérieures */
+* {
+  box-sizing: border-box;
+}
+
+
+/* LA PAGE */
+
+/* Le fond de la page, sur au moins toute la hauteur de l'écran (dvh) */
+body {
+  min-height: 100dvh;
+  font-family: "Trebuchet MS", sans-serif;
+  background: #f3f0fb;
+  color: #35304a;
+}
+
+/* La place de la barre de défilement est réservée aussi */
+html {
+  scrollbar-gutter: stable;
+}
+
+
+/* L'INTRODUCTION */
+.intro { text-align: center; margin-bottom: 16px; }
+
+/* Le tableau des commandes, */
+.commandes {
+  margin: auto;
+  background: #fff;
+  border: 2px solid #c9bfee;
+  border-radius: 12px;
+  border-collapse: separate; /* permet les coins arrondis */
+  padding: 6px;
+  text-align: left;
+}
+
+.commandes td { padding: 4px 12px; }
+.commandes tr { background-color: #c4b4ff; }
+.commandes th { text-align: center;
+  border-bottom: 2px solid #4b2db6; }
+
+
+/* Les touches, comme sur un vrai clavier */
+kbd { background: #4b2db6; color: #fff; border-radius: 6px; padding: 2px 8px; }
+
+/* Le menu reste au-dessus du jeu (z-index = l'ordre des "couches") */
+.navbar {
+  position: relative;
+  z-index: 1000;
+}
+
+/* La boîte du jeu, centrée */
+.jeu {
+  max-width: 960px;
+  margin: auto;
+  padding: 12px;
+}
+
+/* Le décor */
+#monde {
+  position: relative;
+  height: 280px;
+  background: #cfe9f9;       /* la couleur du fond */
+  border: 3px solid #6fb6df; /* épaisseur, style (trait plein), couleur */
+  border-radius: 20px;       /* coins arrondis */
+  overflow: hidden;
+}
+
+
+/* LES BOUTONS */
+
+.jeu button {
+  font: inherit;
+  padding: 10px 12px;
+  margin: 4px;
+  border: 2px solid #c9bfee;
+  border-radius: 12px;
+  background: #fff;
+  color: #35304a;
+  cursor: pointer;
+  touch-action: manipulation; /* évite le zoom au double toucher */
+}
+
+/* L'aliment qu'on tient */
+.jeu button.pris { background: #ece8fb; font-weight: bold; 
+}
+
+/* 3 colonnes : 170px, le décor (tout le reste = 1fr), 170px */
+.terrain {
+  display: grid;
+  grid-template-columns: 170px 1fr 170px;
+  align-items: center; /* les côtés sont centrés par rapport au décor */
+  gap: 16px;
+}
+
+/* Le titre de la case Nourriture */
+#nourriture legend {
+  float: left; /* fait entrer le titre DANS la case */
+  width: 100%; /* il prend toute la largeur */
+  text-align: center; 
+  color: #d99a00; 
+  margin: 0;
+  padding: 4px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* La case Nourriture : les aliments les uns sous les autres */
+#nourriture fieldset {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  border: 2px solid #c9bfee;
+  border-radius: 12px;
+  padding: 4px 8px;
+  background: #fff;
+}
+
+/* Le bouton Recommencer : centré, bleu et en gras */
+#recommencer {
+  align-items: center; /* centré en hauteur dans sa colonne */
+}
+
+#recommencer button {
+  text-align: center;
+  color: #1f6feb;
+  border: 2px solid #c9bfee;
+  font-weight: bold;
+}
+
+/* LES STATISTIQUES */
+
+/* Les 2 fiches côte à côte : Violet à gauche, Menthe à droite */
+#panneaux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panneau {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  border: 2px solid #c9bfee;
+  border-radius: 12px;
+}
+
+/* La couleur de chaque créature */
+.panneau.violet { --base: #9b72cf; }
+.panneau.menthe { --base: #7fdcb5; }
+
+/* Les noms (vert un peu foncé pour rester lisible sur le blanc) */
+.nom { font-weight: bold; font-size: 1.2rem; }
+.violet .nom { color: #7a4fb5; }
+.menthe .nom { color: #23855f; }
+
+/* L'étiquette d'état : sa couleur est celle de la créature.
+   Elle doit rester AVANT les règles [data-etat] plus bas. */
+.etat {
+  --couleur: var(--base);
+  background: var(--couleur);
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 4px 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.etat[data-etat="DEAD"] { color: #fff; }
+
+/* Avertissement à côté d'une statistique */
+.alerte {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+/* La couleur de chaque aliment */
+.jeu button[data-aliment="Baie"]    { color: #c62828; border-color: #c62828; }
+.jeu button[data-aliment="Feuille"] { color: #2e7d32; border-color: #2e7d32; }
+.jeu button[data-aliment="Gâteau"]  { color: #c2367a; border-color: #f08ab8; }
+
+/* La place du message lui est réservée, même quand il est vide */
+#message {
+  min-height: 1.5em;  /* la hauteur d'une ligne */
+  text-align: center; /* centré sous le décor */
+}
+
+
+/* LES CRÉATURES */
+/* .creature = la position, .corps = l'animation, .forme = le dessin */
+
+.creature {
+  position: absolute;
+  bottom: 40px;
+  transform: translateX(-50%); /* recule de la moitié : la forme est centrée */
+  --couleur: var(--base);
+  cursor: grab;
+  touch-action: none;  /* frotter sans faire défiler la page */
+  user-select: none;   /* rien ne se surligne quand on frotte */
+}
+
+.corps {
+  width: 100%;
+  height: 100%;
+}
+
+.forme {
+  width: 100%;
+  height: 100%;
+  background: var(--couleur);
+}
+
+/* Violet saute lentement */
+.cercle {
+  width: 100px;
+  height: 100px;
+  --base: #9b72cf;
+}
+
+/* Menthe saute vite */
+.losange {
+  width: 80px;
+  height: 80px;
+  --base: #7fdcb5;
+}
+
+/* 50% = un rond */
+.cercle .forme {
+  border-radius: 50%;
+}
+
+/* un carré tourné = un losange */
+.losange .forme {
+  transform: rotate(45deg);
+}
+
+/* LA COULEUR SELON L'ÉTAT */
+
+[data-etat="HAPPY"] {
+  --couleur: #ffd95a;
+}
+
+[data-etat="SAD"] {
+  --couleur: #6fa8dc;
+}
+
+[data-etat="HUNGRY"] {
+  --couleur: #ffa552;
+}
+
+[data-etat="EXHAUSTED"] {
+  --couleur: #a9a9b0;
+}
+
+[data-etat="DEAD"] {
+  --couleur: #2e2c33;
+}
+
+
+/* LA BULLE "INDIGESTION" */
+
+.bulle {
+  position: absolute;
+  bottom: 165px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff;
+  border: 3px solid #e8635a;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-weight: bold;
+  color: #b3261e;
+}
+
+
+/* LES SOLEILS DES CARESSES */
+/* Le mouvement est fait dans SunParticle.js */
+.soleil {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+}
+
+
+/* LES "Z" DU SOMMEIL */
+
+.z {
+  position: absolute;
+  font-weight: bold;
+  font-size: 22px;
+  color: #49389b;
+}
+
+/* PAGES "Mes Tamagotchis" et "Nourriture" */
+
+.annonce { font-weight: bold; color: #d99a00; }
+
+/* CARTES des pages "Mes Tamagotchis" et "Nourriture" */
+
+/* Les cartes côte à côte ; elles passent à la ligne s'il n'y a pas la place */
+.cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }
+.carte { width: 260px; background: #fff; border: 2px solid #c9bfee; border-radius: 16px; padding: 12px; }
+
+/* La zone du dessin, en haut de la carte */
+.dessin { height: 130px; background: #cfe9f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+
+/* Les créatures : un rond et un carré tourné */
+.rond { width: 80px; height: 80px; border-radius: 50%; background: #9b72cf; }
+.losange-carte { width: 64px; height: 64px; background: #7fdcb5; transform: rotate(45deg); }
+
+/* Les aliments : des formes simples */
+.baie { width: 56px; height: 56px; border-radius: 50%; background: #c62828; }
+.feuille { width: 64px; height: 64px; border-radius: 100% 0; background: #2e7d32; }
+.gateau { width: 70px; height: 70px; border-radius: 24px 24px 8px 8px; background: #f08ab8; }
+
+/* Les titres de la même couleur que le dessin */
+.violet-titre { color: #7a4fb5; }
+.menthe-titre { color: #23855f; }
+.baie-titre { color: #c62828; }
+.feuille-titre { color: #2e7d32; }
+.gateau-titre { color: #c2367a; }
+
+.gouts { list-style: none; padding: 0; margin: 0; }
+
+/* DESSINS DES ALIMENTS DANS LES BOUTONS */
+
+/* ::before = un élément ajouté juste avant le texte du bouton (cf: https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Selectors/::before) */
+.jeu button[data-aliment]::before {
+  content: ""; /* vide : on ne dessine qu'une forme */
+  display: inline-block; /* pour pouvoir lui donner une taille */
+  width: 18px;
+  height: 18px;
+  margin-right: 8px; /* espace avant le nom */
+  vertical-align: middle; /* aligné avec le texte */
+}
+
+/* Baie : un rond rouge */
+.jeu button[data-aliment="Baie"]::before {
+  background: #c62828;
+  border-radius: 50%;
+}
+
+/* Feuille : deux coins arrondis, deux coins pointus */
+.jeu button[data-aliment="Feuille"]::before {
+  background: #2e7d32;
+  border-radius: 100% 0;
+}
+
+/* Gâteau : un triangle rose */
+.jeu button[data-aliment="Gâteau"]::before,
+.gateau {
+  background: #f08ab8;
+  clip-path: polygon(0 100%, 35% 0, 100% 65%); /* la pointe (bas gauche), puis les 2 bouts du bord d'en face (haut droite) */
+  border-radius: 0;
+}

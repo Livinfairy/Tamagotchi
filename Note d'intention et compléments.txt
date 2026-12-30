@@ -1,0 +1,34 @@
+Livia ACUNA, Ambre GONZALES-BLONDELOT
+
+Choix de l'option Tamagotchi :
+
+C'est l'option qui nous a tout de suite le plus plu.
+Nous connaissons toutes les deux des jeux reprenant certains procédés utilisés pour les tamagotchis (personnages qui ont des besoins d'être nourris, de dormir...), et pouvoir essayer de recréer par nous-mêmes ce genre de jeu nous paraissait vraiment intéressant comme exercice.
+
+
+
+Explications additionnelles à propos du jeu :
+
+Graphiquement, nous aurions aimé créer de vraies créatures, et aliments en dessin, ainsi que les rendre plus vivants en les transformant en sprite et en les animant, mais n'avons pas eu le temps d'explorer ces possibilités.
+
+Nous avons pour ambition toutes les deux de continuer à travailler dessus lorsque nous aurons du temps, de faire ce que nous n'avons pas eu le temps de faire niveau création, comme mentionné ci-dessus.
+Aussi, nous allons créer plus de créatures et d'aliments, ainsi que d'autres objets d'interaction, pour que nos personnages puissent interagir avec, et rendre le monde du jeu plus vivant.
+ 
+Nous avions envisagé une autre manière que les caresses pour que les créatures soient plus heureuses : que le joueur puisse les faire se rapprocher, auquel cas, elles se font un câlin.
+Nous avions aussi eu l'idée d'intégrer des activités : 
+Exemple : un piano serait disponible dans une bulle "activités", ou serait directement présent dans le décor où les personnages se trouvent.  
+Lorsque l'instrument est approché du personnage, ou le personnage de l'instrument, le personnage change de sprite, et on découvre une animation où il joue du piano.
+Pour faire en sorte que le personnage joue de "vraies" notes, chaque touche tapée par l'utilisateur renvoie une certaine note de musique, comme sur certains jeux de rythme.
+
+Malheureusement par manque de temps nous n'avons pas pu explorer ces options pour le moment.
+
+
+
+Utilisation de l'IA
+
+L'IA a été utilisée pour :
+- aider avec les formules mathématiques, et à bien les comprendre.
+- aider à corriger des bugs lorsque cela nous prenait trop de temps à trouver par nous-mêmes 
+
+Cependant nous avons essayé au maximum de faire cela par nous-mêmes, puis de nous aider avec de la documentation en ligne, avant de nous aider de l'IA, lorsque il y en avait vraiment besoin.
+Aussi, nous avons pris soin d'annoter un maximum le code, et en particulier ces passages là pour mieux comprendre.
